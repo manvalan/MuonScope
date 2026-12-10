@@ -1,0 +1,40 @@
+Riferimenti;Qta;Funzione;Codice (MPN);Produttore;Package;Varianti (M=master, N=nodo);Prezzo unit. USD;Totale USD;Fonte prezzo
+U1;1;SoC RK3588 8 core, NPU 6 TOPS;RK3588;Rockchip;FCBGA-1088 23x23 passo 0.65;M,N;62.24;62.24;LCSC C5156490
+U2,U3;2;LPDDR4X 64 Gb (8 GB) x32, 4266 MT/s, totale 16 GB su 4 canali;K4UCE3Q4AB-MGCL;Samsung;FBGA-200 10x15;M,N;132.32;264.64;LCSC C29073172 (20 pz in stock)
+U4;1;PMIC principale (10 buck + 11 LDO);RK806-1;Rockchip;QFN-68;M,N;3.70;3.70;LCSC C5156483 (@10)
+U5,U6;2;Buck VDD_CPU_BIG0 / VDD_NPU (I2C 0x42);RK860-2;Rockchip;DFN/CSP;M,N;0.80;1.60;stima LCSC
+U7;1;Buck VDD_CPU_BIG1 (I2C 0x43);RK860-3;Rockchip;DFN/CSP;M,N;0.80;0.80;stima LCSC
+U8;1;eMMC 5.1 64 GB HS400;FEMDNN064G-C9A61;FORESEE;FBGA-153 11.5x13;M,N;20.00;20.00;stima (JLC C49284704, prezzo non pubblicato)
+U9,U10;2;Buck 12 V -> 4.0 V 8 A (PMIC+RK860) e 12 V -> 5.0 V 5 A (USB, M.2, ventola);MP8759GD;MPS;QFN-12 3x4;M,N;1.60;3.20;stima LCSC (stesso chip della Rock 5B)
+U11;1;Buck 12 V -> 3.3 V 3 A (M.2 NVMe);TPS563201DDCR;TI;SOT-23-6;M,N;0.40;0.40;stima LCSC
+U12;1;eFuse ingresso 12 V con limite 4 A e blocco inversione;TPS25947xxRPW;TI;QFN-20;M,N;2.00;2.00;stima
+U13;1;PHY Gigabit Ethernet RGMII;RTL8211F-CG;Realtek;QFN-40;M,N;1.50;1.50;stima LCSC
+J1;1;RJ45 con magnetici e LED;HR911130C;HanRun;THT;M,N;1.40;1.40;stima LCSC
+U14;1;Generatore clock PCIe 100 MHz 2 uscite (sorgente refclk di tutto lo stack);9FGV0241AKILF;Renesas;VFQFPN-24;M;3.80;3.80;stima Digikey
+Y2;1;Quarzo 25 MHz per U14;X322525MOB4SI;Yangxing;3225;M;0.20;0.20;stima LCSC
+U15;1;Buffer refclk 2 uscite (al PHY PCIe3 locale e al connettore sopra);9DBL0242BKILF;Renesas;VFQFPN-24;M,N;3.00;3.00;stima Digikey
+U16;1;GNSS con PPS ed EXTINT;NEO-M9N-00B;u-blox;LCC 12.2x16;M;22.00;22.00;TME ~20 EUR (BOM H616)
+J2;1;SMA antenna GNSS;SMA-KE edge;generico;SMD;M;0.80;0.80;stima
+U17;1;RTC con backup;HYM8563;Haoyangmicro;MSOP-8;M,N;0.30;0.30;stima LCSC
+BT1;1;Portabatteria CR1220;BS-1220;generico;SMD;M,N;0.40;0.40;stima
+Y1;1;Quarzo 24 MHz SoC;X322524MSB4SI;Yangxing;3225;M,N;0.20;0.20;stima LCSC
+J3;1;USB-C 1: OTG USB3 + maskrom/flash;TYPE-C-31-M-12;Korean Hroparts;SMD;M,N;0.60;0.60;stima LCSC
+J4;1;USB-C 2: host USB 3.0;TYPE-C-31-M-12;Korean Hroparts;SMD;M,N;0.60;0.60;stima LCSC
+U18,U19;2;ESD USB3 4 linee;TPD4E05U06DQAR;TI;USON-10;M,N;0.40;0.80;stima
+U20;1;Interruttore VBUS host 5 V 2 A;SY6280AAC;Silergy;SOT-23-5;M,N;0.20;0.20;stima LCSC
+J5;1;Slot M.2 M-key 2242/2280 su combo PHY0: master SSD NVMe (PCIe 2.0 x1), nodi SSD SATA M.2 B+M (SATA 6 Gb/s), scelta da device tree + pin PEDET;MDT420M02001;Amphenol;SMD;M,N;1.50;1.50;stima
+H1,H2;2;Distanziali M.2 a saldare M2 (posizioni 2242 e 2280);SMTSO2020MT;Würth;SMD;M,N;0.30;0.60;stima
+J6;1;microSD push-push sul bottom, primo avvio e recupero (SDMMC0, separata dall eMMC);TF-01A;Hoplite;SMD;M,N;0.30;0.30;LCSC C91145
+J7;1;Bus impilabile SOPRA: socket 120 pin passo 0.5 con piano di massa;QSH-060-01-L-D-A;Samtec;SMD;M,N;12.00;12.00;stima Digikey (QSH-030 ~7)
+J8;1;Bus impilabile SOTTO: header 120 pin passo 0.5, altezza stack 25 mm con QSH-01;QTH-060-07-L-D-A;Samtec;SMD;N (M opzionale);15.00;15.00;stima Digikey
+J9;1;Alimentazione stack SOPRA: socket 2x5 passo 2.54 pin lunghi (12 V/GND);ESQ-105-xx-G-D (xx = lunghezza per 25.0 mm);Samtec;THT;M,N;4.00;4.00;stima
+J10;1;Jack DC 5.5x2.1 12 V (ingresso alimentazione dello stack, montabile su qualsiasi scheda);DC-005-5A-2.0;XKB;THT;M;0.30;0.30;stima LCSC
+J11;1;BUS_POWER MikiLab 30 pin FPC 0.5;FH12-30S-0.5SH;Hirose;SMD;M;1.00;1.00;come A133
+J12;1;BUS MIKILAB MAIN 28 pin FPC 0.5;FPC-05F-28PH20;XUNPU;SMD;M;0.30;0.30;come A133
+U21;1;Sommatore ID posizione nello stack (+1);74HC283PW;Nexperia;TSSOP-16;M,N;0.30;0.30;stima LCSC
+U22;1;Espansore GPIO I2C per segnali stack/MikiLab;TCA9535PWR;TI;TSSOP-24;M,N;0.60;0.60;stima
+J13;1;Ventola 5 V 2 pin + PWM;SM02B-GHS-TB;JST;SMD;M,N;0.20;0.20;stima
+J14;1;Console UART 3 pin 2.54;header;generico;THT;M,N;0.05;0.05;stima
+SW1-SW3;3;Pulsanti RESET, MASKROM, POWER;TS-1187A;XKB;SMD;M,N;0.05;0.15;stima
+L,C,R;~420;Passivi (0603 ovunque, 0402 solo sotto i BGA), induttori PMIC 0.22-1 uH;vari;vari;0603/0402;M,N;;18.00;stima
+HS1;1;Dissipatore 40x40x15 + ventola 30x30 (sta nei 25 mm dello stack);generico;generico;;M,N;8.00;8.00;stima
